@@ -1,0 +1,48 @@
+---
+title: "DocuSphere: Real-Time Collaborative Document Editor"
+description: "DocuSphere is a full-featured collaborative document editor built with Next.js, Convex, Liveblocks, and Clerk. Learn what it does and how it's built."
+---
+
+DocuSphere is a real-time collaborative document editing platform. This page introduces what DocuSphere does, the key capabilities it provides, and the technology stack it is built on — giving you the context you need before running the app or contributing to it.
+
+## What DocuSphere does
+
+DocuSphere lets multiple users open and edit the same document at the same time. Changes from every connected user appear live — no page refresh, no conflicts, no manual saving. Each document has a full rich-text editor with formatting controls, and the platform handles authentication, document storage, and live presence automatically.
+
+Key capabilities include:
+
+- **Real-time co-editing** — every keystroke is synced to all connected collaborators instantly
+- **Rich text editor** — powered by [Tiptap](https://tiptap.dev), with support for headings, lists, tables, images, links, highlights, and text alignment
+- **Authentication and access control** — sign in with [Clerk](https://clerk.com), with support for personal accounts and organizations
+- **Persistent document storage** — documents are stored and queried in [Convex](https://convex.dev), a serverless real-time database
+- **Live presence and cursors** — see who else is in the document via [Liveblocks](https://liveblocks.io) presence
+- **Template gallery** — start new documents from pre-built templates for common use cases
+- **Document search** — full-text search across your document library from the dashboard
+
+## Tech stack
+
+| Layer | Technology |
+|---|---|
+| Frontend framework | [Next.js](https://nextjs.org) 16 (App Router), React 19, TypeScript |
+| Backend & database | [Convex](https://convex.dev) — serverless functions and real-time document storage |
+| Authentication | [Clerk](https://clerk.com) — user accounts, sessions, and organizations |
+| Collaboration | [Liveblocks](https://liveblocks.io) — real-time presence, cursors, and room sync |
+| Editor | [Tiptap](https://tiptap.dev) — headless rich-text editor with ProseMirror |
+| Styling | [Tailwind CSS](https://tailwindcss.com) with [shadcn/ui](https://ui.shadcn.com) components |
+
+## Where to go next
+
+<CardGroup cols={2}>
+  <Card title="Quickstart" icon="bolt" href="/quickstart">
+    Clone the repo, configure your services, and run DocuSphere locally in minutes.
+  </Card>
+  <Card title="Rich text editor" icon="pen-to-square" href="/features/rich-text-editor">
+    Explore the Tiptap-powered editor and the formatting options it supports.
+  </Card>
+  <Card title="Real-time editing" icon="users" href="/collaboration/real-time-editing">
+    Learn how Liveblocks powers live co-editing and presence in DocuSphere.
+  </Card>
+  <Card title="Templates" icon="copy" href="/features/templates">
+    See the built-in template gallery and how to start a new document from one.
+  </Card>
+</CardGroup>

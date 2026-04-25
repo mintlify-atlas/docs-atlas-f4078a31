@@ -1,0 +1,86 @@
+---
+title: "Deploy DocuSphere on your own infrastructure"
+description: "Deploy DocuSphere to production: configure environment variables, build the app, and host it on Vercel or any Node.js-compatible platform."
+---
+
+This guide covers deploying DocuSphere to a production environment. You will configure your environment variables, build the Next.js app, deploy the Convex backend, and host the frontend on a platform of your choice.
+
+## Prerequisites
+
+Before deploying, make sure you have:
+
+- **Node.js 18 or later** and **npm** installed
+- A [Convex](https://convex.dev) account with a project created
+- A [Clerk](https://clerk.com) account with an application created
+- A [Liveblocks](https://liveblocks.io) account with a project created
+
+## Environment variables
+
+DocuSphere requires seven environment variables. Set these in your hosting platform's dashboard (or in a `.env.local` file if running locally).
+
+<Warning>
+  Variables prefixed with `NEXT_PUBLIC_` are embedded into the browser bundle at build time and are visible to anyone who inspects your site. Never put secret values — such as `CLERK_SECRET_KEY` — in a `NEXT_PUBLIC_` variable.
+</Warning>
+
+| Variable | Description |
+|---|---|
+| `CONVEX_DEPLOYMENT` | Your Convex deployment identifier. Use `prod:your-deployment` for production deployments. |
+| `NEXT_PUBLIC_CONVEX_URL` | The HTTPS URL of your Convex deployment (e.g. `https://your-deployment.convex.cloud`). Exposed to the browser. |
+| `NEXT_PUBLIC_CONVEX_SITE_URL` | The site URL of your Convex deployment (e.g. `https://your-deployment.convex.site`). Exposed to the browser. |
+| `CLERK_JWT_ISSUER_DOMAIN` | Your Clerk JWT issuer domain, used by Convex to verify authentication tokens (e.g. `https://your-domain.clerk.accounts.dev`). Keep this server-side. |
+| `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` | Your Clerk publishable key (starts with `pk_`). Exposed to the browser — this is safe. |
+| `CLERK_SECRET_KEY` | Your Clerk secret key (starts with `sk_`). **Never expose this to the browser.** |
+| `NEXT_PUBLIC_LIVEBLOCKS_SECRET_KEY` | Your Liveblocks secret key (starts with `sk_dev_` or `sk_prod_`). Read only in a server-side API route — not exposed to the browser despite the `NEXT_PUBLIC_` prefix in its name. |
+
+## Deploy the Convex backend
+
+Before building the Next.js app, deploy your Convex functions and schema to the production Convex environment:
+
+```bash
+npx convex deploy
+```
+
+This command pushes your schema and all Convex functions to your production deployment. Run it from the root of the repository with your production environment variables set.
+
+<Tip>
+  Make sure `CONVEX_DEPLOYMENT` points to your production deployment (e.g. `prod:your-deployment`) before running `npx convex deploy`.
+</Tip>
+
+## Build and start the Next.js app
+
+Once the Convex backend is deployed, build the Next.js app:
+
+```bash
+npm run build
+```
+
+Then start the production server:
+
+```bash
+npm run start
+```
+
+The app listens on port 3000 by default.
+
+## Deploying to Vercel
+
+Vercel is the recommended hosting platform for DocuSphere because it is designed for Next.js and supports serverless deployment out of the box.
+
+<Steps>
+  <Step title="Connect your repository">
+    Go to [vercel.com](https://vercel.com), create a new project, and import your DocuSphere repository from GitHub.
+  </Step>
+  <Step title="Add environment variables">
+    In the Vercel project settings, navigate to **Settings → Environment Variables** and add all seven variables listed in the table above. Set each variable for the **Production** environment (and **Preview** if needed).
+  </Step>
+  <Step title="Deploy">
+    Trigger a deployment from the Vercel dashboard or by pushing to your main branch. Vercel runs `npm run build` automatically and serves the output.
+  </Step>
+  <Step title="Verify">
+    Open your deployed URL, sign in with Clerk, and create a document to confirm everything is working end to end.
+  </Step>
+</Steps>
+
+<Note>
+  You must run `npx convex deploy` separately before or after each Vercel deployment when you make changes to your Convex schema or functions. Vercel does not run Convex deployment as part of its build step unless you add it to the build command in your project settings.
+</Note>

@@ -1,133 +1,63 @@
 ---
-title: "Introduction"
-description: "Welcome to the new home for your documentation"
-icon: 'star'
+title: "DocuSphere: Real-Time Collaborative Document Editing"
+description: "DocuSphere is a collaborative document editor where multiple users write and edit together in real time. Built on Next.js, Convex, and Liveblocks."
 ---
 
-## Setting up
+DocuSphere is a modern, real-time collaborative document editing platform. Multiple users can open the same document simultaneously and see each other's changes, cursors, and presence indicators live — no refresh needed. Whether you're drafting a proposal with your team or editing a resume, DocuSphere keeps everyone in sync.
 
-Get your documentation site up and running in minutes.
-
-<Card
-  title="Start here"
-  icon="rocket"
-  href="/quickstart"
-  horizontal
->
-  Follow our three step quickstart guide.
-</Card>
-
-## Make it yours
-
-Design a docs site that looks great and empowers your users.
-
-<Columns cols={2}>
-  <Card
-    title="Edit locally"
-    icon="pen-to-square"
-    href="/development"
-  >
-    Edit your docs locally and preview them in real time.
+<CardGroup cols={2}>
+  <Card title="Get Started" icon="rocket" href="/introduction">
+    Learn what DocuSphere is and how it works before diving in.
   </Card>
-  <Card
-    title="Customize your site"
-    icon="palette"
-    href="/essentials/settings"
-  >
-    Customize the design and colors of your site to match your brand.
+  <Card title="Quickstart" icon="bolt" href="/quickstart">
+    Set up DocuSphere and create your first collaborative document in minutes.
   </Card>
-    <Card
-    title="Set up navigation"
-    icon="map"
-    href="/essentials/navigation"
-  >
-    Organize your docs to help users find what they need and succeed with your product.
+  <Card title="Rich Text Editor" icon="pen-to-square" href="/features/rich-text-editor">
+    Explore the full-featured Tiptap editor with formatting, tables, images, and more.
   </Card>
-  <Card
-    title="API documentation"
-    icon="terminal"
-    href="/api-reference/introduction"
-  >
-    Auto-generate API documentation from OpenAPI specifications.
+  <Card title="Real-Time Collaboration" icon="users" href="/collaboration/real-time-editing">
+    Understand how live co-editing, presence, and sync work under the hood.
   </Card>
-</Columns>
+</CardGroup>
 
-## Create beautiful pages
+## What you can do with DocuSphere
 
-Everything you need to create world-class documentation.
+DocuSphere combines a powerful document editor with real-time collaboration infrastructure so your team can work together without friction.
 
-<Columns cols={2}>
-  <Card
-    title="Write with MDX"
-    icon="pen-fancy"
-    href="/essentials/markdown"
-  >
-    Use MDX to style your docs pages.
+<CardGroup cols={3}>
+  <Card title="Document Management" icon="folder-open" href="/features/document-management">
+    Create, search, rename, and delete documents from your dashboard.
   </Card>
-  <Card
-    title="Code samples"
-    icon="code"
-    href="/essentials/code"
-  >
-    Add sample code to demonstrate how to use your product.
+  <Card title="Templates" icon="copy" href="/features/templates">
+    Start fast with built-in templates for proposals, resumes, letters, and more.
   </Card>
-  <Card
-    title="Images"
-    icon="image"
-    href="/essentials/images"
-  >
-    Display images and other media.
+  <Card title="Live Presence" icon="eye" href="/collaboration/presence-and-cursors">
+    See collaborators' cursors and avatars update in real time.
   </Card>
-  <Card
-    title="Reusable snippets"
-    icon="recycle"
-    href="/essentials/reusable-snippets"
-  >
-    Write once and reuse across your docs.
+  <Card title="Comments & Threads" icon="comment" href="/collaboration/comments-and-threads">
+    Add inline comments and threaded discussions directly in documents.
   </Card>
-</Columns>
+  <Card title="Organizations" icon="building" href="/collaboration/organizations">
+    Share documents across your organization and switch between personal and org workspaces.
+  </Card>
+  <Card title="Self-Hosting" icon="server" href="/self-hosting">
+    Deploy DocuSphere on your own infrastructure with your own service accounts.
+  </Card>
+</CardGroup>
 
-## Make your content agent ready
+## How it works
 
-Make your docs work for humans and AI agents alike.
-
-<Columns cols={2}>
-  <Card
-    title="Prompt component"
-    icon="robot"
-    href="/agent-ready/prompt"
-  >
-    Embed shareable AI prompts readers can copy or open in Cursor.
-  </Card>
-  <Card
-    title="Visibility"
-    icon="eye"
-    href="/agent-ready/visibility"
-  >
-    Show different content to humans and agents reading your docs.
-  </Card>
-  <Card
-    title="Contextual menu"
-    icon="bolt"
-    href="/agent-ready/contextual"
-  >
-    Give readers one-click access to Claude, ChatGPT, Cursor, and more.
-  </Card>
-  <Card
-    title="AI coding tools"
-    icon="wand-magic-sparkles"
-    href="/ai-tools/claude-code"
-  >
-    Set up Claude Code, Cursor, or Windsurf with Mintlify's skill.
-  </Card>
-</Columns>
-
-## Need inspiration?
-
-<Card
-  title="See complete examples"
-  icon="stars"
-  href="https://mintlify.com/customers"
->
-  Browse our showcase of exceptional documentation sites.
-</Card>
+<Steps>
+  <Step title="Sign in">
+    Authenticate with your account. You can sign in personally or as part of an organization.
+  </Step>
+  <Step title="Create a document">
+    Click a template in the gallery or start from a blank document. Your document is saved instantly.
+  </Step>
+  <Step title="Invite collaborators">
+    Share the document URL with teammates. Anyone with access can open it and start editing together.
+  </Step>
+  <Step title="Edit in real time">
+    Changes, cursor positions, and comments from all collaborators appear live — no page refresh required.
+  </Step>
+</Steps>

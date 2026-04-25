@@ -1,81 +1,115 @@
 ---
-title: "Quickstart"
-description: "Start building awesome documentation in minutes"
-icon: 'rocket'
+title: "Quickstart: Run DocuSphere locally in minutes"
+description: "Set up DocuSphere locally from scratch: clone the repo, configure Convex, Clerk, and Liveblocks, then create your first collaborative document."
 ---
 
-## Get started in three steps
+This guide walks you through running DocuSphere on your local machine for the first time. By the end, you will have all three services configured, both dev servers running, and a working document you can open in your browser.
 
-Get your documentation site running locally and make your first customization.
+<Steps>
+  <Step title="Clone the repository and install dependencies">
+    Clone the DocuSphere repository and install its Node.js dependencies.
 
-### Step 1: Set up your local environment
+    ```bash
+    git clone https://github.com/Pragyat-Nikunj/DocuSphere.git
+    cd DocuSphere
+    ```
 
-<AccordionGroup>
-  <Accordion icon="copy" title="Clone your docs locally">
-    During the onboarding process, you created a GitHub repository with your docs content if you didn't already have one. You can find a link to this repository in your [dashboard](https://dashboard.mintlify.com).
-    
-    To clone the repository locally so that you can make and preview changes to your docs, follow the [Cloning a repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository) guide in the GitHub docs.
-  </Accordion>
-  <Accordion icon="rectangle-terminal" title="Start the preview server">
-    1. Install the Mintlify CLI: `npm i -g mint`
-    2. Navigate to your docs directory and run: `mint dev`
-    3. Open `http://localhost:3000` to see your docs live!
-    
-    <Tip>Your preview updates automatically as you edit files.</Tip>
-  </Accordion>
-</AccordionGroup>
+    Then install dependencies with your preferred package manager:
 
-### Step 2: Deploy your changes
+    <CodeGroup>
 
-<AccordionGroup>
-  <Accordion icon="github" title="Install our GitHub app">
-    Install the Mintlify GitHub app from your [dashboard](https://dashboard.mintlify.com/settings/organization/github-app).
-    
-    Our GitHub app automatically deploys your changes to your docs site, so you don't need to manage deployments yourself.
-</Accordion>
-<Accordion icon="palette" title="Update your site name and colors">
-    For a first change, let's update the name and colors of your docs site.
+    ```bash npm
+    npm install
+    ```
 
-    1. Open `docs.json` in your editor.
-    2. Change the `"name"` field to your project name.
-    3. Update the `"colors"` to match your brand.
-    4. Save and see your changes instantly at `http://localhost:3000`.
+    ```bash yarn
+    yarn install
+    ```
 
-    <Tip>Try changing the primary color to see an immediate difference!</Tip>
-  </Accordion>
-</AccordionGroup>
+    ```bash pnpm
+    pnpm install
+    ```
 
-### Step 3: Go live
+    </CodeGroup>
+  </Step>
 
-<Accordion icon="rocket" title="Publish your docs">
-  1. Commit and push your changes.
-  2. Your docs will update and be live in moments!
-</Accordion>
+  <Step title="Set up Convex">
+    DocuSphere uses [Convex](https://convex.dev) as its backend — it stores documents and serves real-time queries.
 
-## Next steps
+    1. Create a free account at [convex.dev](https://dashboard.convex.dev).
+    2. Create a new project from the Convex dashboard.
+    3. Copy your **Deployment name** (shown as `dev:your-deployment`) and your **Convex URL** (e.g. `https://your-deployment.convex.cloud`).
 
-Now that you have your docs running, explore these key features:
+    You will use these values as `CONVEX_DEPLOYMENT` and `NEXT_PUBLIC_CONVEX_URL` in the next step.
+  </Step>
 
-<CardGroup cols={2}>
+  <Step title="Set up Clerk authentication">
+    DocuSphere uses [Clerk](https://clerk.com) for user sign-in and organization management.
 
-<Card title="Write Content" icon="pen-to-square" href="/essentials/markdown">
-  Learn MDX syntax and start writing your documentation.
-</Card>
+    1. Create a free account at [clerk.com](https://clerk.com).
+    2. Create a new application in the Clerk dashboard.
+    3. From the **API Keys** section, copy:
+       - Your **Publishable key** (starts with `pk_test_`)
+       - Your **Secret key** (starts with `sk_test_`)
+    4. From **JWT Templates**, note your **Issuer** domain (e.g. `https://your-domain.clerk.accounts.dev`). This is your `CLERK_JWT_ISSUER_DOMAIN`.
+  </Step>
 
-<Card title="Customize style" icon="palette" href="/essentials/settings">
-  Make your docs match your brand perfectly.
-</Card>
+  <Step title="Set up Liveblocks">
+    DocuSphere uses [Liveblocks](https://liveblocks.io) to power real-time presence, cursors, and room sync.
 
-<Card title="Add code examples" icon="square-code" href="/essentials/code">
-  Include syntax-highlighted code blocks.
-</Card>
+    1. Create a free account at [liveblocks.io](https://liveblocks.io).
+    2. Create a new project from the Liveblocks dashboard.
+    3. Copy your **Secret key** from the API keys section (starts with `sk_dev_`).
 
-<Card title="API documentation" icon="code" href="/api-reference/introduction">
-  Auto-generate API docs from OpenAPI specs.
-</Card>
+    This value is used as `NEXT_PUBLIC_LIVEBLOCKS_SECRET_KEY`. Despite the `NEXT_PUBLIC_` prefix in the variable name, this key is only read in the server-side `/api/liveblocks-auth` route — it is never sent to the browser.
+  </Step>
 
-</CardGroup>
+  <Step title="Create your .env.local file">
+    Create a `.env.local` file in the root of the repository and fill in the values you collected in the previous steps:
 
-<Note>
-  **Need help?** See our [full documentation](https://mintlify.com/docs) or join our [community](https://mintlify.com/community).
-</Note>
+    ```env .env.local
+    # Convex
+    CONVEX_DEPLOYMENT=dev:your-convex-deployment
+    NEXT_PUBLIC_CONVEX_URL=https://your-convex-url.convex.cloud
+    NEXT_PUBLIC_CONVEX_SITE_URL=https://your-convex-url.convex.site
+
+    # Clerk (Authentication)
+    CLERK_JWT_ISSUER_DOMAIN=https://your-clerk-domain.clerk.accounts.dev
+    NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=pk_test_your_clerk_publishable_key
+    CLERK_SECRET_KEY=sk_test_your_clerk_secret_key
+
+    # Liveblocks (Collaboration)
+    NEXT_PUBLIC_LIVEBLOCKS_SECRET_KEY=sk_dev_your_liveblocks_secret_key
+    ```
+
+    Replace each placeholder value with the real credentials from the Convex, Clerk, and Liveblocks dashboards.
+  </Step>
+
+  <Step title="Start the dev servers">
+    DocuSphere requires two servers running at the same time: the Convex backend and the Next.js frontend.
+
+    In your first terminal, start the Convex dev server:
+
+    ```bash
+    npx convex dev
+    ```
+
+    In a second terminal, start the Next.js dev server:
+
+    ```bash
+    npm run dev
+    ```
+
+    <Note>
+      Both servers must be running simultaneously. The Next.js app connects to Convex at runtime — if Convex is not running, document queries and mutations will fail.
+    </Note>
+  </Step>
+
+  <Step title="Open the app and create your first document">
+    Navigate to [http://localhost:3000](http://localhost:3000) in your browser.
+
+    1. Sign in using the Clerk authentication flow.
+    2. On the home screen, choose a template from the gallery or start from a blank document.
+    3. Your document is created and saved automatically. Share the URL with another browser tab or another user to see real-time collaboration in action.
+  </Step>
+</Steps>

@@ -1,0 +1,75 @@
+{
+  "projectType": "saas",
+  "projectName": "DocuSphere",
+  "projectDescription": "A real-time collaborative document editor that lets multiple users write and edit together seamlessly, powered by Next.js, Convex, and Liveblocks.",
+  "theme": "luma",
+  "primaryColor": "#1B6EF3",
+  "lightColor": "#EBF2FF",
+  "darkColor": "#0D3E8A",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "self-hosting"
+            ]
+          },
+          {
+            "group": "Core Features",
+            "pages": [
+              "features/document-management",
+              "features/rich-text-editor",
+              "features/templates"
+            ]
+          },
+          {
+            "group": "Collaboration",
+            "pages": [
+              "collaboration/real-time-editing",
+              "collaboration/presence-and-cursors",
+              "collaboration/comments-and-threads",
+              "collaboration/organizations"
+            ]
+          },
+          {
+            "group": "Configuration",
+            "pages": [
+              "configuration/environment-variables",
+              "configuration/authentication",
+              "configuration/database",
+              "configuration/deployment"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Real-time collaborative document editing with Liveblocks",
+    "Rich text editor powered by Tiptap with formatting, tables, images, and links",
+    "User authentication and organization support via Clerk",
+    "Document templates (blank, resume, proposal, business letter, cover letter)",
+    "Live presence indicators with colored user avatars and cursors",
+    "Threaded comments and inline annotations",
+    "Adjustable page margins with ruler UI",
+    "Export documents as JSON, HTML, PDF, or plain text",
+    "Serverless backend with Convex for real-time data sync",
+    "Full-text document search"
+  ],
+  "publicApiSurface": [
+    "convex/documents.ts: create(title?, initialContent?) — create a new document",
+    "convex/documents.ts: get(paginationOpts, search?) — list/search documents",
+    "convex/documents.ts: getById(id) — fetch a single document",
+    "convex/documents.ts: getByIds(ids[]) — fetch multiple documents by ID",
+    "convex/documents.ts: updateById(id, title) — rename a document",
+    "convex/documents.ts: removeById(id) — delete a document",
+    "src/app/api/liveblocks-auth — POST endpoint for Liveblocks room authentication",
+    "src/app/documents/[documentId]/actions.ts: getDocument(ids[]) — server action to fetch documents",
+    "src/app/documents/[documentId]/actions.ts: getUsers() — server action to list organization members"
+  ]
+}
